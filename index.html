@@ -48,6 +48,8 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; padding: 0; }
+/* 横に動かせないように固定（iPhone の Safari で横へずれるのを防ぐ） */
+html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
 body {
   background: var(--surface-alt);
   color: var(--ink);
@@ -65,7 +67,7 @@ h2, h3, h4 { margin: 0; }
 
 /* ===== 骨組み ===== */
 .app {
-  max-width: 480px; height: 100%; height: 100dvh; margin: 0 auto;
+  max-width: 480px; width: 100%; overflow-x: hidden; overflow-x: clip; height: 100%; height: 100dvh; margin: 0 auto;
   background: var(--bg); display: flex; flex-direction: column; overflow: hidden; position: relative;
 }
 .screen { flex: 1; overflow-y: auto; padding-bottom: 16px; position: relative; }
@@ -196,6 +198,7 @@ h2, h3, h4 { margin: 0; }
 .calc-error { margin: 0 16px 8px; color: var(--alert); font-size: 0.85rem; text-align: right; }
 .field { margin: 0 16px 14px; }
 .field.flush { margin: 0 0 14px; }
+.field input[type="date"], input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; width: 100%; }
 .field label, .field-label { display: block; font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 6px; font-weight: 500; }
 .field input[type="text"], .field input[type="email"], .field input[type="password"], .field input[type="date"], .field input[type="number"], .field-input {
   width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 1rem;
